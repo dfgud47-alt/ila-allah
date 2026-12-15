@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b100e"><meta name="description" content="إلى الله — مساحة هادئة للذكر والكتابة والعودة والسكينة.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="styles.css">
+<title>إلى الله</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><button class="round-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button><div class="brand"><span>☾</span><b>إلى الله</b></div><button class="round-btn" id="privacyBtn" aria-label="الخصوصية">♙</button></header>
+<main id="mainView">
+<section class="hero"><div class="hero-copy"><p class="eyebrow">مساحة للعودة والسكينة</p><h1>إلى الله</h1><p class="hero-sub">كلما تعثّرتِ.. عدتِ إليه</p><div class="ornament">♥</div><p class="hero-note">ليس عليكِ أن تكوني كاملة،<br>ولكن عودي كلما ابتعدتِ.</p></div><div class="hero-moon">☾<small>✦　۞　✦</small></div></section>
+<div class="welcome">اللهم اهدني وطمئن قلبي <span>♡</span></div>
+<section class="door-grid" aria-label="أبواب التطبيق">
+<button class="door" data-page="thoughts"><i>❧</i><strong>حين تراودني<br>الأفكار المزعجة</strong><small>توقّف وتأمل وذكر</small></button>
+<button class="door" data-page="weakness"><i>♡</i><strong>حين تضعف نفسي</strong><small>توبة وأمل وخطوات</small></button>
+<button class="door" data-page="distress"><i>☁</i><strong>حين يضيق صدري</strong><small>اكتب واهدأ وتذكّر</small></button>
+<button class="door" data-page="letters"><i>▤</i><strong>رسائلي إلى نفسي</strong><small>كلمات أعود إليها</small></button>
+<button class="door" data-page="reflection"><i>✿</i><strong>محاسبة بلا قسوة</strong><small>أفهم وأتعلم وأصلح</small></button>
+<button class="door" data-page="family"><i>⌂</i><strong>حين أتأذى من أهلي</strong><small>أدب وحدود ومساندة</small></button>
+</section>
+<button class="calm-banner" id="calmBtn"><span class="cup">☕</span><span><b>أحتاج أن أهدأ الآن</b><small>خطوات قصيرة تساعدني على التمهّل</small></span><span class="arrow">←</span></button>
+<section class="daily-card"><span class="daily-label">وقفة اليوم</span><p id="dailyText">{daily}</p><button id="newDaily" class="text-btn">وقفة أخرى ↻</button></section>
+</main>
+<section id="pageView" class="page-view hidden"><button class="back-btn" id="backBtn">→ العودة للرئيسية</button><div id="pageContent"></div></section>
+<nav class="bottom-nav" aria-label="التنقل"><button data-tab="favorites"><span>★</span><small>مفضلاتي</small></button><button data-tab="journey"><span>▥</span><small>رحلتي</small></button><button class="active" data-tab="home"><span>⌂</span><small>الرئيسية</small></button><button data-tab="library"><span>▣</span><small>مكتبة الخير</small></button><button data-tab="notes"><span>▦</span><small>مذكراتي</small></button></nav>
+<footer class="footer">اللهم اجعلني من أهل طاعتك ورضاك ♡</footer>
+</div>
+<dialog id="editorDialog" class="modal"><form id="entryForm"><div class="modal-head"><h2 id="editorTitle">مذكرة جديدة</h2><button type="button" class="close-btn" data-close="editorDialog">×</button></div><label for="entryTitle">العنوان</label><input id="entryTitle" maxlength="90" placeholder="عنوان صغير لما تريدين تذكره"><label for="entryBody">مساحتكِ للكتابة</label><textarea id="entryBody" rows="9" maxlength="15000" placeholder="اكتبي بحرية.. هذه مساحة خاصة بكِ."></textarea><div class="form-actions"><button type="button" class="soft-btn" id="favoriteToggle">☆ إضافة للمفضلة</button><button type="submit" class="primary-btn">حفظ المذكرة</button></div><p class="privacy-hint">تُحفظ كتاباتكِ على هذا الجهاز في هذا المتصفح. احتفظي بنسخة احتياطية.</p></form></dialog>
+<dialog id="settingsDialog" class="modal compact"><div class="modal-head"><h2>الإعدادات والخصوصية</h2><button class="close-btn" data-close="settingsDialog">×</button></div><p>لا يحتاج التطبيق إلى حساب، ولا يرسل مذكراتكِ إلى خادم. تُخزّن البيانات محليًا في المتصفح.</p><div class="setting-row"><span>قفل التطبيق برمز</span><button class="soft-btn" id="pinBtn">إعداد الرمز</button></div><div class="setting-row"><span>تصدير نسخة احتياطية</span><button class="soft-btn" id="exportBtn">تصدير</button></div><div class="setting-row"><span>استيراد نسخة احتياطية</span><label class="soft-btn file-label">اختيار ملف<input type="file" id="importFile" accept="application/json" hidden></label></div><div class="setting-row"><span>حذف جميع المذكرات</span><button class="danger-btn" id="clearBtn">حذف</button></div><p class="privacy-hint">رمز القفل حاجز بسيط داخل الواجهة وليس تشفيرًا للبيانات. من لديه وصول إلى ملفات المتصفح أو الجهاز قد يتمكن من الوصول إليها. حذف بيانات المتصفح قد يمحو المذكرات.</p></dialog>
+<dialog id="pinDialog" class="modal compact"><div class="modal-head"><h2>إعداد رمز القفل</h2><button class="close-btn" data-close="pinDialog">×</button></div><p>اختاري رمزًا من 4 إلى 8 أرقام. لا تستخدمي رمزًا مهمًا تستخدمينه في مكان آخر.</p><input id="pinInput" inputmode="numeric" maxlength="8" placeholder="الرمز"><button class="primary-btn full" id="pinSave">حفظ الرمز</button></dialog>
+<dialog id="lockDialog" class="modal compact"><div class="modal-head"><h2>أهلًا بعودتكِ</h2></div><p>أدخلي رمزكِ لفتح التطبيق.</p><input id="unlockInput" inputmode="numeric" maxlength="8" placeholder="الرمز"><button class="primary-btn full" id="unlockBtn">فتح</button><p id="unlockError" class="error"></p></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script src="app.js"></script>
+</body></html>
